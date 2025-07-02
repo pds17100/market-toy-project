@@ -1,0 +1,39 @@
+package toyproject.market.backend.admin.restcontroller;
+
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import toyproject.market.backend.dto.category.CategoryRequestDto;
+import toyproject.market.backend.dto.item.ItemResponseDto;
+import toyproject.market.backend.service.CategoryService;
+import toyproject.market.backend.service.ItemService;
+
+import java.util.List;
+
+@RestController
+@RequiredArgsConstructor
+@RequestMapping("/admin")
+public class AdminCategoryController {
+
+    private final CategoryService categoryService;
+    private final ItemService itemService;
+
+    /**
+     *  카테고리 생성
+     */
+    @PostMapping("/categories")
+    public ResponseEntity<Long> createCategory(@RequestBody CategoryRequestDto request) {
+        Long categoryId = categoryService.createCategory(request);
+        return ResponseEntity.ok(categoryId);
+    }
+
+    /**
+     * 카테고리별 상품 조회
+     */
+    @GetMapping("/categories/{categoryId}/items")
+    public ResponseEntity<List<ItemResponseDto>> getItemsByCategory(@PathVariable("categoryId") Long categoryId) {
+        List<ItemResponseDto> items = itemService.findItemsByCategory(categoryId);
+        return ResponseEntity.ok(items);
+    }
+
+}
