@@ -35,38 +35,29 @@ public class MemberApiController {
     public ResponseEntity<?> saveMember(@RequestBody @Valid MemberRequestDto memberRequestDto) {
         try {
             MemberResponseDto response = memberService.join(memberRequestDto);
-            return ResponseEntity.ok(response);
+            return ResponseEntity.status(HttpStatus.CREATED).body(response);
 
-/*            Long memberId = memberService.join(memberRequestDto);
-            MemberResponseDto memberResponseDto = new MemberResponseDto(
-                    memberId, memberRequestDto.getName(),
-                    memberRequestDto.getAddress(),
-                    memberRequestDto.getEmail(),
-                    memberRequestDto.getPhone(),
-                    Role.USER);
-
-            return ResponseEntity.ok(memberResponseDto);    //성공 시 회원정보 반환*/
         } catch (IllegalStateException e) {
             log.info("회원 가입 실패", e.getMessage());
-            return ResponseEntity.badRequest().body("회원 가입 실패" + e.getMessage());
+            return ResponseEntity.badRequest().body("회원 가입 실패 " + e.getMessage());
         }
 
     }
 
 
-/*    *//**
+    /**
      * 이메일로 회원찾기
      *//*
-*//*    @GetMapping("/{email}")
+     /*    @GetMapping("/{email}")
     public ResponseEntity<String> findEmail(@PathVariable("email") String email) {
         memberService.findEmail(email);
         return ResponseEntity.ok("회원이 있습니다.");
-    }*//*
+    }*/
 
 
-    *//**
+    /**
      * 회원정보 수정
-     *//*
+     */
     @PutMapping("/update")
     public ResponseEntity<MemberResponseDto> updateMemberInfo(
             @RequestBody @Valid MemberUpdateRequestDto requestDto,
@@ -89,9 +80,9 @@ public class MemberApiController {
 
 
 
-    *//**
+    /**
      *  회원목록 조회
-     *//*
+     */
     @GetMapping("/getMembers")
     public List<MemberResponseDto> getMembers() {
 
@@ -100,7 +91,7 @@ public class MemberApiController {
                 .map(m -> new MemberResponseDto(m.getId(), m.getName(), m.getAddress(), m.getEmail(), m.getPhone(), m.getRole()))
                 .collect(Collectors.toList());
         return members;
-    }*/
+    }
 
 }
 

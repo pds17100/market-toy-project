@@ -111,7 +111,8 @@ public class MemberService {
         Member member = (memberRepository.findByEmail(email)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "회원정보가 존재하지 않습니다.")));
 
-        member.updateInfo(requestDto.getName(), requestDto.getAddress());
+
+        member.updateInfo(requestDto.getAddress(), requestDto.getPhone());
 
         return MemberResponseDto.from(member);
     }
