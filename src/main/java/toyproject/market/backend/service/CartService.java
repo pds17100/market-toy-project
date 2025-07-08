@@ -6,6 +6,7 @@ import org.springframework.transaction.annotation.Transactional;
 import toyproject.market.backend.domain.*;
 import toyproject.market.backend.dto.cartItem.CartItemRequestDto;
 import toyproject.market.backend.dto.cartItem.CartItemResponseDto;
+import toyproject.market.backend.dto.item.ItemResponseDto;
 import toyproject.market.backend.repository.CartItemRepository;
 import toyproject.market.backend.repository.CartRepository;
 import toyproject.market.backend.repository.ItemRepository;
@@ -51,8 +52,8 @@ public class CartService {
             CartItem cartItem = existingItem.get();
             cartItem.increaseQuantity(quantity);
         } else {
-            CartItem cartItem = new CartItem(cart, item, quantity);
-            cart.getCartItems().add(cartItem);
+            //Casecade설정으로 자동 저장되어 별도의 save가 필요없음,
+            CartItem cartItem = CartItem.create(cart, item, quantity);
         }
     }
 
@@ -66,36 +67,46 @@ public class CartService {
         Member member = memberRepository.findByEmail(email)
                 .orElseThrow(() -> new IllegalArgumentException("회원을 찾을 수 없습니다."));
 
-        Cart cart = cartRepository.findByMember(member)
+        Cart cart = cartRepository.findWithItemsAndDiscountsByMember(member)
                 .orElseThrow(() -> new IllegalArgumentException("장바구니가 없습니다."));
-
-/*        return cart.getCartItems().stream()
-                .map(ci -> new CartItemResponseDto(
-                        ci.getId(),
-                        ci.getItem().getId(),
-                        ci.getItem().getName(),
-                        ci.getItem().getPrice(),
-                        ci.getQuantity()
-                )).collect(Collectors.toList());*/
 
         return cart.getCartItems().stream()
                 .map(ci -> {
                     Item item = ci.getItem();
                     Discount discount = item.getDiscount();
                     boolean active = discount != null && discount.isActive();
-                    int discountedPrice = active ? discount.getDiscountedPrice(item.getPrice()) : item.getPrice();
+                    int originalPrice = item.getPrice();
+                    int discountedPrice = active ? discount.getDiscountedPrice(originalPrice) : originalPrice;
 
                     return new CartItemResponseDto(
                             ci.getId(),
-                            ci.getItem().getId(),
-                            ci.getItem().getName(),
-                            ci.getItem().getPrice(),
+                            ci.getQuantity(),
+                            new ItemResponseDto(ci.getItem())
+                    );
+                }).collect(Collectors.toList());
+
+/*        return cart.getCartItems().stream()
+                .map(ci -> {
+                    Item item = ci.getItem();
+                    Discount discount = item.getDiscount();
+                    boolean active = discount != null && discount.isActive();
+                    int originalPrice = item.getPrice();
+                    int discountedPrice = active ? discount.getDiscountedPrice(originalPrice) : originalPrice;
+
+                    return new CartItemResponseDto(
+                            ci.getId(),
+                            item.getId(),
+                            item.getName(),
+                            originalPrice,
                             discountedPrice,
                             active,
                             ci.getQuantity(),
-                            item.getImageUrl()
+                            item.getImageUrl(),
+                            item.getExplains()
                     );
-                }).collect(Collectors.toList());
+                }).collect(Collectors.toList());*/
+
+
 
     }
 
