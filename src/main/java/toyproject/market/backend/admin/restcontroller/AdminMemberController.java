@@ -1,6 +1,7 @@
 package toyproject.market.backend.admin.restcontroller;
 
 
+import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -36,6 +37,7 @@ public class AdminMemberController {
     /**
      * 멤버 생성
      */
+    @Operation(summary = "admin에서 회원 가입", description = "admin에서 회원 가입 합니다.")
     @PostMapping
     public ResponseEntity<MemberResponseDto> createMember(@RequestBody MemberRequestDto memberRequestDto) {
 

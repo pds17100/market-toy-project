@@ -1,6 +1,7 @@
 package toyproject.market.backend.admin.restcontroller;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -53,6 +54,7 @@ public class AdminItemController {
         return ResponseEntity.ok(
                 new ItemRegisterResponseDto(itemId, itemRequestDto.getName(), "이미지 포함 상품 등록 완료")
         );
+
     }
 
     /**
