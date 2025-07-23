@@ -5,7 +5,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 import toyproject.market.backend.service.ItemService;
 
-@Component
+//@Component
 @RequiredArgsConstructor
 public class InitItem {
 

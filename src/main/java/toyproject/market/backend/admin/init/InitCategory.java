@@ -6,7 +6,7 @@ import org.springframework.stereotype.Component;
 import toyproject.market.backend.domain.Category;
 import toyproject.market.backend.repository.CategoryRepository;
 
-@Component
+//@Component
 @RequiredArgsConstructor
 public class InitCategory {
 
