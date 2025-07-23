@@ -1,8 +1,15 @@
 package toyproject.market.backend.service;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
 import toyproject.market.backend.domain.Category;
 import toyproject.market.backend.domain.Discount;
@@ -52,7 +59,7 @@ public class ItemService {
      */
     @Transactional
     public Long saveItems(ItemRequestDto itemRequestDto, List<Long> categoryIds, String imageUrl) {
-        Item item = new Item(itemRequestDto.getName(), itemRequestDto.getPrice(), itemRequestDto.getStockQuantity());
+        Item item = new Item(itemRequestDto.getName(), itemRequestDto.getPrice(), itemRequestDto.getStockQuantity(), itemRequestDto.getExplains());
         item.setImageUrl(imageUrl);
         itemRepository.save(item);
 
@@ -123,6 +130,33 @@ public class ItemService {
                 .collect(Collectors.toList());
     }*/
 
+    /**
+     *  모든 상품 조회 (페이징 시도)
+     */
+    public Page<ItemResponseDto> findItemDtoByPage(Pageable pageable) {
+        return itemRepository.findAll(pageable)
+                .map(ItemResponseDto::new);
+    }
+
+    /**
+     * 할인 중인 상품 조회
+     */
+    public Page<ItemResponseDto> findDiscountedItems(int page, int size) {
+        Pageable pageable = PageRequest.of(page, size);
+        LocalDateTime now = LocalDateTime.now();
+        return itemRepository.findDiscountedItems(now, pageable)
+                .map(ItemResponseDto::new);
+    }
+
+    /**
+     * 최신순 상품 조회
+     */
+    public Page<ItemResponseDto> findItemsOrderByCreatedDateDesc(int page, int size) {
+        Pageable pageable = PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "createdDate"));
+        return itemRepository.findAll(pageable)
+                .map(ItemResponseDto::new);
+    }
+
 
 
     /**
@@ -134,7 +168,7 @@ public class ItemService {
     }
 
     /**
-     *  단건 상품 찾기
+     *  상품 상세
      */
     public ItemResponseDto findItemDtoById(Long itemId) {
         Item item = itemRepository.findById(itemId)
@@ -142,6 +176,7 @@ public class ItemService {
 
         return new ItemResponseDto(item);
     }
+
 
     /**
      *  상품 수정
@@ -188,7 +223,7 @@ public class ItemService {
         Category sandle = categoryRepository.findByName("샌들").orElseThrow();
 
         //반팔 티셔츠 (할인O)
-        Item nikeShirt = new Item("나이키 반팔", 30000, 50);
+        Item nikeShirt = new Item("나이키 반팔", 30000, 50, "나이키 반팔 티셔츠 입니다.");
         nikeShirt.setImageUrl("/images/nike-shirt.jpg");
         nikeShirt.addCategory(shortTShirt);
         itemRepository.save(nikeShirt);
@@ -199,26 +234,26 @@ public class ItemService {
         discountRepository.save(discount1);
 
         //긴팔 티셔츠 (할인X)
-        Item adidasShirt = new Item("아디다스 긴팔", 20000, 20);
+        Item adidasShirt = new Item("아디다스 긴팔", 20000, 20, "아디다스 긴팔 티셔츠 입니다.");
         adidasShirt.setImageUrl("/images/adidas-shirt.jpg");
         adidasShirt.addCategory(longTShirt);
         itemRepository.save(adidasShirt);
 
         //청바지 (할인X)
-        Item levis = new Item("리바이스 청바지", 120000, 10);
+        Item levis = new Item("리바이스 청바지", 120000, 10, "리바이스 청바지 입니다.");
         levis.setImageUrl("/images/levis-jeans.jpg");
         levis.addCategory(jeans);
         itemRepository.save(levis);
 
         //반바지 (할인X)
-        Item nikeShort = new Item("나이키 쇼츠", 30000, 40);
+        Item nikeShort = new Item("나이키 쇼츠", 30000, 40, "나이키 쇼츠 입니다.");
         nikeShort.setImageUrl("/images/nike-short.jpg");
         nikeShort.addCategory(shortPants);
         itemRepository.save(nikeShort);
 
 
         //운동화 (할인O)
-        Item newBalance = new Item("뉴발란스 993", 320000, 30);
+        Item newBalance = new Item("뉴발란스 993", 320000, 30, "뉴발란스 993 입니다.");
         newBalance.setImageUrl("/images/newbalance993.jpg");
         newBalance.addCategory(sneakers);
         itemRepository.save(newBalance);
@@ -229,7 +264,7 @@ public class ItemService {
         discountRepository.save(discount2);
 
         //샌들 (할인X)
-        Item buk = new Item("버캔스탁 샌들", 45000, 100);
+        Item buk = new Item("버캔스탁 샌들", 45000, 100, "버캔스탁 샌들 입니다.");
         buk.setImageUrl("/images/buk.jpg");
         buk.addCategory(sandle);
         itemRepository.save(buk);

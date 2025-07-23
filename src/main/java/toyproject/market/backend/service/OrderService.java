@@ -3,22 +3,25 @@ package toyproject.market.backend.service;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import toyproject.market.backend.domain.Item;
-import toyproject.market.backend.domain.Member;
-import toyproject.market.backend.domain.Order;
-import toyproject.market.backend.domain.OrderItem;
+import toyproject.market.backend.domain.*;
+import toyproject.market.backend.repository.CartRepository;
 import toyproject.market.backend.repository.ItemRepository;
 import toyproject.market.backend.repository.MemberRepository;
 import toyproject.market.backend.repository.OrderRepository;
+
+import java.util.List;
+import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
 public class OrderService {
 
+    private final MemberService memberService;
     private final OrderRepository orderRepository;
     private final MemberRepository memberRepository;
     private final ItemRepository itemRepository;
+    private final CartRepository cartRepository;
 
 
     /**
@@ -40,6 +43,31 @@ public class OrderService {
         orderRepository.save(order);
 
         return order.getId();
+    }
+
+    /**
+     *  장바구니 기반 주문
+     */
+    @Transactional
+    public Order orderCartItems(String sessionId) {
+        String email = memberService.findEmailBySessionId(sessionId);
+        Member member = memberRepository.findByEmail(email)
+                .orElseThrow(()-> new IllegalArgumentException("회원을 찾을 수 없습니다."));
+
+        Cart cart = cartRepository.findByMember(member)
+                .orElseThrow(()->new IllegalArgumentException("장바구니가 존재하지 않습니다."));
+
+        List<CartItem> cartItems = cart.getCartItems();
+        if (cartItems.isEmpty()) {
+            throw new IllegalArgumentException("장바구니가 비어 있습니다.");
+        }
+
+        Order order = Order.createOrderFromCart(member, cartItems);
+        orderRepository.save(order);
+
+        cartItems.forEach(item -> item.getItem().removeStock(item.getQuantity()));
+        cart.getCartItems().clear();
+        return order;
     }
 
 
