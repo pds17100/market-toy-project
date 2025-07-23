@@ -20,7 +20,7 @@ public class Cart {
     private Long id;
 
     @OneToOne(fetch = LAZY)
-    @JoinColumn(name = "member_id")
+    @JoinColumn(name = "member_id", nullable = false)
     private Member member;
 
     //장바구니 삭제 시 포함된 상품도 삭제, CartItem이 Cart에서 제거되면 DB에서도 삭제
@@ -32,12 +32,12 @@ public class Cart {
         this.member = member;
     }
 
-/*    public void addCartItem(CartItem cartItem) {
+    public void addCartItem(CartItem cartItem) {
         cartItems.add(cartItem);
         cartItem.setCart(this);  // 연관 관계 설정
     }
 
-    public void removeCartItem(CartItem cartItem) {
+/*    public void removeCartItem(CartItem cartItem) {
         cartItems.remove(cartItem);
         cartItem.setCart(null);
     }*/

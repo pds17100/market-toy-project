@@ -2,6 +2,7 @@ package toyproject.market.backend.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
+import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
@@ -57,11 +58,9 @@ public class Member {
         this.role = role;
     }
 
-    public void updateInfo(String name, String email) {
-        this.name = name;
-        this.email = email;
+    public void updateInfo(String address, String phone) {
+        this.address = address;
+        this.phone = phone;
     }
-
-
 
 }

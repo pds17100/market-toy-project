@@ -3,14 +3,18 @@ package toyproject.market.backend.domain;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import org.springframework.data.annotation.CreatedDate;
+import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 import toyproject.market.backend.exception.NotEnoughStockException;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
 @Entity
 @NoArgsConstructor
 @Getter
+@EntityListeners(AuditingEntityListener.class)
 public class Item {
 
     @Id
@@ -23,13 +27,20 @@ public class Item {
     private int stockQuantity;
 
     @OneToOne(mappedBy = "item", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
-//    @JoinColumn(name = "discount_id")
     private Discount discount;
 
     private String imageUrl;
 
+    @Column(length = 1000)
+    private String explains;
+
+    @CreatedDate
+    @Column(updatable = false)
+    private LocalDateTime createdDate;
+
     @OneToMany(mappedBy = "item", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<ItemCategory> itemCategories = new ArrayList<>();
+
 
 
     public void setImageUrl(String imageUrl) {
@@ -51,16 +62,37 @@ public class Item {
         this.stockQuantity = stockQuantity;
     }
 
+    /**
+     * Item 등록 생성자 (상품 상세 설명 추가)
+     */
+    public Item(String name, int price, int stockQuantity, String explains) {
+        this.name = name;
+        this.price = price;
+        this.stockQuantity = stockQuantity;
+        this.explains = explains;
+    }
+
 
     /**
      *  이미지 등록 기능 추가
      */
-    public Item(String name, int price, int stockQuantity, String imageUrl) {
+/*    public Item(String name, int price, int stockQuantity, String imageUrl) {
         this.name = name;
         this.price = price;
         this.stockQuantity = stockQuantity;
         this.imageUrl = imageUrl;
-    }
+    }*/
+
+    /**
+     *  상품 설명 필드 추가
+     */
+/*    public Item(String name, int price, int stockQuantity, String imageUrl, String explain) {
+        this.name = name;
+        this.price = price;
+        this.stockQuantity = stockQuantity;
+        this.imageUrl = imageUrl;
+        this.explain = explain;
+    }*/
 
     /**
      * Item 수정 메서드

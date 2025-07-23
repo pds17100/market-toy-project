@@ -37,11 +37,18 @@ public class CartItem {
         this.quantity += quantity;
     }
 
-/*    public void setCart(Cart cart) {
+    //정적 팩토리 메소드
+    public static CartItem create(Cart cart, Item item, int quantity) {
+        CartItem cartItem = new CartItem(cart, item, quantity);
+        cart.getCartItems().add(cartItem);  //양방향 연관관계 설정
+        return cartItem;
+    }
+
+    public void setCart(Cart cart) {
         this.cart = cart;
     }
 
-    public void updateQuantity(int quantity) {
+/*    public void updateQuantity(int quantity) {
         this.quantity = quantity;
     }*/
 

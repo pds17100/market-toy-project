@@ -35,6 +35,9 @@ public class Discount {
         discount.discountRate = discountRate;
         discount.startDate = start;
         discount.endDate = end;
+
+        discount.setItem(item);
+        item.setDiscount(discount);
         return discount;
     }
 
