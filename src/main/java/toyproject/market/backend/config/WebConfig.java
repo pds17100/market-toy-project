@@ -26,7 +26,7 @@ public class WebConfig implements WebMvcConfigurer {
 
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
-        registry.addInterceptor(loginCheckInterceptor)
+/*        registry.addInterceptor(loginCheckInterceptor)
                 .order(1)
                 .addPathPatterns("/**")
                 .excludePathPatterns("/", "/members/new", "/login", "/logout", "/css/**", "/js/**", "/api/login",
@@ -38,7 +38,7 @@ public class WebConfig implements WebMvcConfigurer {
                 .order(2)
                 .addPathPatterns("/admin/**")
                 .excludePathPatterns("/admin/new", "/admin/**","/admin/items", "/images/**", "/uploads/**", "/api/**",
-                        "/swagger-ui/**", "/v3/**", "/login");
+                        "/swagger-ui/**", "/v3/**", "/login");*/
 
     }
 
