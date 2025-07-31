@@ -31,13 +31,14 @@ public class WebConfig implements WebMvcConfigurer {
                 .addPathPatterns("/**")
                 .excludePathPatterns("/", "/members/new", "/login", "/logout", "/css/**", "/js/**", "/api/login",
                         "/api/members/new" ,"/admin/new", "/admin/**", "/api/logout", "/images/**", "/uploads/**",
-                        "/admin/items");
+                        "/admin/items", "/api/**", "/swagger-ui/**", "/v3/**");
 
 
         registry.addInterceptor(adminCheckInterceptor)
                 .order(2)
                 .addPathPatterns("/admin/**")
-                .excludePathPatterns("/admin/new", "/admin/**","/admin/items", "/images/**", "/uploads/**");
+                .excludePathPatterns("/admin/new", "/admin/**","/admin/items", "/images/**", "/uploads/**", "/api/**",
+                        "/swagger-ui/**", "/v3/**", "/login");
 
     }
 
@@ -50,7 +51,7 @@ public class WebConfig implements WebMvcConfigurer {
     @Override
     public void addCorsMappings(CorsRegistry registry) {
         registry.addMapping("/**")
-                .allowedOrigins("http://localhost:3000")
+                .allowedOrigins("http://localhost:3000", "https://market-toy-project-production.up.railway.app")
                 .allowedMethods("*")
                 .allowCredentials(true);
     }
