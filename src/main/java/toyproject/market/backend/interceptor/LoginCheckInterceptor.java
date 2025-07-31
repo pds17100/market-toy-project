@@ -1,4 +1,3 @@
-/*
 package toyproject.market.backend.interceptor;
 
 import jakarta.servlet.http.HttpServletRequest;
@@ -33,4 +32,3 @@ public class LoginCheckInterceptor implements HandlerInterceptor {
 
 
 }
-*/
