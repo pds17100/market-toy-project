@@ -1,5 +1,6 @@
 package toyproject.market.backend.admin.restcontroller;
 
+import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -19,6 +20,7 @@ public class AdminCreateController {
     /**
      *  admin 계정 생성
      * */
+    @Operation(summary = "amdin 계정 생성", description = "admin 계정 생성 입니다.")
     @PostMapping
     public ResponseEntity<String> createAdmin(@RequestBody AdminCreateDto adminCreateDto) {
         memberService.admin_join(adminCreateDto);

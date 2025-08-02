@@ -1,5 +1,6 @@
 package toyproject.market.backend.api;
 
+import io.swagger.v3.oas.annotations.Operation;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
@@ -25,6 +26,7 @@ public class CartApiController {
     /**
      *  장바구니의 상품 조회
      */
+    @Operation(summary = "장바구니 상품 조회", description = "장바구니 상품 조회 입니다.")
     @GetMapping
     public ResponseEntity<List<CartItemResponseDto>> getCartItems(HttpServletRequest request) {
         String sessionId = getSessionIdFromCookie(request);
@@ -40,6 +42,7 @@ public class CartApiController {
     /**
      *  장바구니에 상품 담기
      */
+    @Operation(summary = "장바구니에 상품 담기", description = "장바구니에 상품 담기 입니다.")
     @PostMapping
     public ResponseEntity<String> addToCart(@RequestBody AddCartItemRequestDto dto, HttpServletRequest request) {
 

@@ -1,5 +1,6 @@
 package toyproject.market.backend.admin.restcontroller;
 
+import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -42,6 +43,7 @@ public class AdminItemController {
     /**
      * 상품 등록 (이미지 추가)
      */
+    @Operation(summary = "admin에서 상품 등록(이미지 추가)", description = "admin에서 상품 등록(이미지 추가) 입니다.")
     @PostMapping(consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<ItemRegisterResponseDto> registerItemImage(
             @RequestPart("item") ItemRequestDto itemRequestDto,

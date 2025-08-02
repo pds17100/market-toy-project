@@ -1,5 +1,6 @@
 package toyproject.market.backend.admin.restcontroller;
 
+import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -19,6 +20,7 @@ public class AdminDiscountController {
     /**
      * 할인 등록
      */
+    @Operation(summary = "admin에서 할인 등록", description = "admin에서 할인 등록 입니다.")
     @PostMapping
     public ResponseEntity<DiscountResponseDto> registerDiscount(@RequestBody DiscountRequestDto discountRequestDto) {
         DiscountResponseDto response = discountService.registerDiscount(discountRequestDto);

@@ -1,5 +1,6 @@
 package toyproject.market.backend.admin.restcontroller;
 
+import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -21,6 +22,7 @@ public class AdminCategoryController {
     /**
      *  카테고리 생성
      */
+    @Operation(summary = "카테고리 생성", description = "카테고리 생성 입니다.")
     @PostMapping("/categories")
     public ResponseEntity<Long> createCategory(@RequestBody CategoryRequestDto request) {
         Long categoryId = categoryService.createCategory(request);

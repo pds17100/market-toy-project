@@ -1,5 +1,6 @@
 package toyproject.market.backend.api;
 
+import io.swagger.v3.oas.annotations.Operation;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
@@ -27,6 +28,7 @@ public class LoginApiController {
     /**
      *  로그인 시도 후 로그인 정보가 맞으면 redis에 sessionId와 email을 저장
      */
+    @Operation(summary = "로그인", description = "로그인 입니다.")
     @PostMapping("/login")
     public ResponseEntity<LoginResponseDto> login(@Valid @RequestBody LoginRequestDto loginRequestDto, HttpServletResponse response) {
         LoginResponseDto loginMember = loginService.login(loginRequestDto);

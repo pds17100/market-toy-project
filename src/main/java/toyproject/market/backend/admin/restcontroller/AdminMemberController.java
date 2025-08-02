@@ -21,6 +21,7 @@ public class AdminMemberController {
     /**
      *  모든 멤버 조회
      */
+    @Operation(summary = "admin에서 모든 회원 조회", description = "admin에서 모든 회원 조회 입니다.")
     @GetMapping
     public List<MemberResponseDto> findMembers() {
         return memberService.findAllMemberDtos();

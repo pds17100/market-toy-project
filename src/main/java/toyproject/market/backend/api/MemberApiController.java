@@ -1,5 +1,6 @@
 package toyproject.market.backend.api;
 
+import io.swagger.v3.oas.annotations.Operation;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -31,6 +32,7 @@ public class MemberApiController {
     /**
      *  회원가입 api
      */
+    @Operation(summary = "회원 가입", description = "회원 가입 입니다.")
     @PostMapping("/new")
     public ResponseEntity<?> saveMember(@RequestBody @Valid MemberRequestDto memberRequestDto) {
         try {
