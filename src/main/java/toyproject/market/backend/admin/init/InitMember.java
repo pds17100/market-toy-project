@@ -8,7 +8,7 @@ import toyproject.market.backend.domain.Member;
 import toyproject.market.backend.domain.Role;
 import toyproject.market.backend.repository.MemberRepository;
 
-//@Component
+@Component
 @RequiredArgsConstructor
 public class InitMember {
 
@@ -24,14 +24,14 @@ public class InitMember {
 
     public void initAdmin() {
 
-        String password = passwordEncoder.encode("1256");
+        String password = passwordEncoder.encode("1234");
 
         Member adminMember = new Member(
                 "박동수",
                 "구미",
-                "admin@1256",
+                "admin@1234",
                 password,
-                "010-6810-1256",
+                "010-0000-0000",
                 Role.ADMIN);
 
         memberRepository.save(adminMember);
@@ -39,14 +39,14 @@ public class InitMember {
 
     public void initUser1() {
 
-        String password = passwordEncoder.encode("1256");
+        String password = passwordEncoder.encode("1234");
 
         Member userMember = new Member(
                 "강지연",
                 "서울",
-                "jiyeon@1256",
+                "jiyeon@1234",
                 password,
-                "010-3453-0311",
+                "010-1111-2222",
                 Role.USER);
 
         memberRepository.save(userMember);
@@ -54,12 +54,12 @@ public class InitMember {
 
     public void initUser2() {
 
-        String password = passwordEncoder.encode("1256");
+        String password = passwordEncoder.encode("1234");
 
         Member userMember = new Member(
                 "이형석",
                 "송정동",
-                "brostone@1256",
+                "brostone@1234",
                 password,
                 "010-1234-5678",
                 Role.USER);
