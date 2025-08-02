@@ -12,15 +12,15 @@ import toyproject.market.backend.domain.Role;
 @NoArgsConstructor
 public class MemberRequestDto { //입력용
 
-    @Schema(description = "이름", example = "강지연")
+    @Schema(description = "이름", example = "박동수")
     private String name;
-    @Schema(description = "주소", example = "서울")
+    @Schema(description = "주소", example = "구미")
     private String address;
-    @Schema(description = "이메일", example = "jiyeon@1256")
+    @Schema(description = "이메일", example = "email@1234")
     private String email;
-    @Schema(description = "비밀번호", example = "1256")
+    @Schema(description = "비밀번호", example = "password123")
     private String password;
-    @Schema(description = "전화번호", example = "010-3453-0311")
+    @Schema(description = "전화번호", example = "010-1234-5678")
     private String phone;
 
 //    private Role role;
