@@ -13,7 +13,7 @@ import toyproject.market.backend.repository.CartRepository;
 import toyproject.market.backend.repository.ItemRepository;
 import toyproject.market.backend.repository.MemberRepository;
 
-@Component
+//@Component
 @RequiredArgsConstructor
 public class InitCart {
 

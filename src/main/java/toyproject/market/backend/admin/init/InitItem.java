@@ -8,7 +8,7 @@ import toyproject.market.backend.dto.category.CategoryRequestDto;
 import toyproject.market.backend.service.CategoryService;
 import toyproject.market.backend.service.ItemService;
 
-@Component
+//@Component
 @RequiredArgsConstructor
 public class InitItem {
 
