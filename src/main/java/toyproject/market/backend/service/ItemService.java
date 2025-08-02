@@ -139,6 +139,12 @@ public class ItemService {
     }
 
     /**
+     * 메인 페이지용 상품 조회
+     */
+
+
+
+    /**
      * 할인 중인 상품 조회
      */
     public Page<ItemResponseDto> findDiscountedItems(int page, int size) {
