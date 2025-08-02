@@ -40,15 +40,5 @@ public class CategoryService {
                 .collect(Collectors.toList());
     }
 
-    @Transactional
-    public void initCategory() {
-        CategoryRequestDto category1 = new CategoryRequestDto("상의", null);
-        CategoryRequestDto category2 = new CategoryRequestDto("하의", null);
-        CategoryRequestDto category3 = new CategoryRequestDto("신발", null);
-        categoryRepository.save(category1.toEntity());
-        categoryRepository.save(category2.toEntity());
-        categoryRepository.save(category3.toEntity());
-    }
-
 
 }
