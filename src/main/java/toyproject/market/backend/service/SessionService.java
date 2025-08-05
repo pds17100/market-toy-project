@@ -1,0 +1,91 @@
+package toyproject.market.backend.service;
+
+import jakarta.servlet.http.Cookie;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import lombok.RequiredArgsConstructor;
+import org.springframework.data.redis.core.RedisTemplate;
+import org.springframework.stereotype.Service;
+import toyproject.market.backend.login.SessionConst;
+
+@Service
+@RequiredArgsConstructor
+public class SessionService {
+
+    private final RedisTemplate<String, Object> redisTemplate;
+
+    public String getUserFromSession(HttpServletRequest request) {
+        Cookie[] cookies = request.getCookies();
+        if (cookies != null) {
+            for (Cookie cookie : cookies) {
+                if (SessionConst.SESSION_ID.equals(cookie.getName())) {
+                    String sessionId = cookie.getValue();
+                    return (String) redisTemplate.opsForValue().get(sessionId);
+                }
+            }
+        }
+        return null;
+    }
+
+    public boolean isLoggedIn(HttpServletRequest request) {
+        return getUserFromSession(request) != null;
+    }
+
+    public String getSessionId(HttpServletRequest request) {
+        Cookie[] cookies = request.getCookies();
+        if (cookies != null) {
+            for (Cookie cookie : cookies) {
+                if (SessionConst.SESSION_ID.equals(cookie.getName())) {
+                    return cookie.getValue();
+                }
+            }
+        }
+        return null;
+    }
+
+
+    /**
+     * 로그아웃 처리
+     */
+    public boolean logout(String sessionId, HttpServletResponse response) {
+        if (sessionId == null || sessionId.trim().isEmpty()) {
+            return false;
+        }
+
+        try {
+            // Redis에서 세션 데이터 삭제
+            String email = (String) redisTemplate.opsForValue().get(sessionId);
+            if (email != null) {
+                 redisTemplate.delete(email);
+            }
+            // sessionId로 저장된 데이터 삭제
+            redisTemplate.delete(sessionId);
+
+            // 쿠키 삭제
+            clearSessionCookie(response);
+
+            return true;
+        } catch (Exception e) {
+            // 로그 기록
+            System.err.println("로그아웃 중 오류 발생: " + e.getMessage());
+            return false;
+        }
+    }
+
+    /**
+     * 세션 쿠키 삭제
+     */
+    private void clearSessionCookie(HttpServletResponse response) {
+        Cookie sessionCookie = new Cookie(SessionConst.SESSION_ID, "");
+        sessionCookie.setPath("/");
+        sessionCookie.setMaxAge(0);
+        sessionCookie.setHttpOnly(true); // 보안 강화
+        response.addCookie(sessionCookie);
+    }
+
+
+
+}
+
+
+

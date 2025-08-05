@@ -33,8 +33,8 @@ public class LoginApiController {
     public ResponseEntity<LoginResponseDto> login(@Valid @RequestBody LoginRequestDto loginRequestDto, HttpServletResponse response) {
         LoginResponseDto loginMember = loginService.login(loginRequestDto);
 
-        if (loginMember == null) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        if (!loginMember.getRsltCd().equals("200")) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(loginMember);
         }
 
         String existingSessionId = (String) redisTemplate.opsForValue().get(loginMember.getEmail());

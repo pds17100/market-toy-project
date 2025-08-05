@@ -26,19 +26,29 @@ public class WebConfig implements WebMvcConfigurer {
 
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
-/*        registry.addInterceptor(loginCheckInterceptor)
+        registry.addInterceptor(loginCheckInterceptor)
                 .order(1)
                 .addPathPatterns("/**")
-                .excludePathPatterns("/", "/members/new", "/login", "/logout", "/css/**", "/js/**", "/api/login",
-                        "/api/members/new" ,"/admin/new", "/admin/**", "/api/logout", "/images/**", "/uploads/**",
-                        "/admin/items", "/api/**", "/swagger-ui/**", "/v3/**");
+                // "/api/**", "/api/logout" 제외 상태!
+                .excludePathPatterns(
+                        //테스트용
+                        "/", "/login", "/logout", "/members/new",
+                        //api
+                        "/api/login",  "/api/members/new", "/api/items",
+                        //admin
+                        "/admin/new", "/admin/**", "/admin/items", "/api/items",
+                        //etc
+                        "/css/**", "/js/**", "/images/**", "/uploads/**", "/swagger-ui/**", "/v3/**");
 
 
         registry.addInterceptor(adminCheckInterceptor)
                 .order(2)
                 .addPathPatterns("/admin/**")
-                .excludePathPatterns("/admin/new", "/admin/**","/admin/items", "/images/**", "/uploads/**", "/api/**",
-                        "/swagger-ui/**", "/v3/**", "/login");*/
+                // "/admin/**" 제외 상태!
+                .excludePathPatterns(
+                        "/admin/new", "/admin/items", "/admin/login", "/api/**",
+                        //etc
+                        "/images/**", "/uploads/**", "/swagger-ui/**", "/v3/**");
 
     }
 

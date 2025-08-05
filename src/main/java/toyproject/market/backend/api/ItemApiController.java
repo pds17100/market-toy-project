@@ -21,20 +21,6 @@ public class ItemApiController {
     /**
      * 모든 상품 조회
      */
-/*    @GetMapping
-    public List<ItemResponseDto> findItems() {
-        return itemService.findAllItemDtos();
-    }*/
-
-    //모든 상품 조회(페이징 시도)
-/*    @GetMapping
-    public ResponseEntity<Page<ItemResponseDto>> findItems(
-            @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "10") int size) {
-        Page<ItemResponseDto> items = itemService.findItemDtoByPage(PageRequest.of(page, size));
-        return ResponseEntity.ok(items);
-    }*/
-
     //페이징 + 불필요한 Page 필드 삭제
     @Operation(summary = "모든 상품 조회", description = "모든 상품 조회 입니다.")
     @GetMapping
@@ -72,7 +58,6 @@ public class ItemApiController {
         PageResponse<ItemResponseDto> response = PageResponse.of(latestItems);
         return ResponseEntity.ok(response);
     }
-
 
 
     /**
