@@ -8,7 +8,7 @@ import toyproject.market.backend.domain.Member;
 import toyproject.market.backend.domain.Role;
 import toyproject.market.backend.repository.MemberRepository;
 
-//@Component
+@Component
 @RequiredArgsConstructor
 public class InitMember {
 
@@ -29,7 +29,7 @@ public class InitMember {
         Member adminMember = new Member(
                 "박동수",
                 "구미",
-                "admin@0000",
+                "admin@1256",
                 password,
                 "010-0000-0000",
                 Role.ADMIN);
@@ -44,7 +44,7 @@ public class InitMember {
         Member userMember = new Member(
                 "강지연",
                 "서울",
-                "jiyeon@1111",
+                "jiyeon@1234",
                 password,
                 "010-1111-2222",
                 Role.USER);
@@ -59,7 +59,7 @@ public class InitMember {
         Member userMember = new Member(
                 "이형석",
                 "송정동",
-                "brostone@2222",
+                "brostone@1234",
                 password,
                 "010-1234-5678",
                 Role.USER);

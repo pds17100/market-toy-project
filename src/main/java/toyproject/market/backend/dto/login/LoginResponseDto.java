@@ -20,6 +20,9 @@ public class LoginResponseDto implements Serializable {
 
     private String sessionId;
 
+    /**
+     *  로그인 실패
+     */
     public LoginResponseDto(String rsltDesc, String rsltCd) {
         this.rsltDesc = rsltDesc;
         this.rsltCd = rsltCd;

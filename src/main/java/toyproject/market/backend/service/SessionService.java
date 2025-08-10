@@ -14,6 +14,9 @@ public class SessionService {
 
     private final RedisTemplate<String, Object> redisTemplate;
 
+    /**
+     *  쿠키로 이메일 찾기
+     */
     public String getUserFromSession(HttpServletRequest request) {
         Cookie[] cookies = request.getCookies();
         if (cookies != null) {
@@ -27,10 +30,16 @@ public class SessionService {
         return null;
     }
 
+    /**
+     *  로그인 검증
+     */
     public boolean isLoggedIn(HttpServletRequest request) {
         return getUserFromSession(request) != null;
     }
 
+    /**
+     *  쿠키로 세션 id 출력
+     */
     public String getSessionId(HttpServletRequest request) {
         Cookie[] cookies = request.getCookies();
         if (cookies != null) {

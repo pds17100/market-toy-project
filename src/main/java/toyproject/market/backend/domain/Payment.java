@@ -1,5 +1,6 @@
 package toyproject.market.backend.domain;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Getter;
@@ -29,6 +30,7 @@ public class Payment {
 
     private String payMethod;   //카카오
 
+    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm")
     private LocalDateTime paidAt;
 
     @OneToOne(fetch = FetchType.LAZY)

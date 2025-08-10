@@ -1,5 +1,6 @@
 package toyproject.market.backend.domain;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -7,6 +8,7 @@ import lombok.NoArgsConstructor;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 import static jakarta.persistence.FetchType.LAZY;
 
@@ -28,6 +30,7 @@ public class Order {
     @OneToMany(mappedBy = "order", cascade = CascadeType.ALL)
     private List<OrderItem> orderItems = new ArrayList<>();
 
+    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm")
     private LocalDateTime orderDate;
 
     @Enumerated(EnumType.STRING)
@@ -35,6 +38,9 @@ public class Order {
 
     @Column(unique = true)
     private String merchantUid; // 아임포트 고유 주문번호 (프론트에서 생성됨)
+
+    @OneToOne(mappedBy = "order", cascade = CascadeType.ALL)
+    private Payment payment;
 
 
     public Order(Member member) {
@@ -67,6 +73,7 @@ public class Order {
         order.member = member;
         order.orderDate = LocalDateTime.now();
         order.status = OrderStatus.CREATED; //추가
+        order.merchantUid = generateMerchantUid();
 
         for (CartItem cartItem : cartItems) {
             OrderItem orderItem = OrderItem.createOrderItem(
@@ -79,6 +86,26 @@ public class Order {
         return order;
     }
 
+    private static String generateMerchantUid() {
+        return "ORDER_" + System.currentTimeMillis() + "_" +
+                UUID.randomUUID().toString().substring(0, 8);
+    }
+
+    public void confirmOrder() {
+        this.status = OrderStatus.PAID;
+    }
+
+    public void cancelOrder() {
+        this.status = OrderStatus.CANCELLED;
+    }
+
+    /**
+     *  맞는지 모름
+     */
+    public void setPayment(Payment payment) {
+        this.payment = payment;
+        payment.setOrder(this);
+    }
 
     //연관관계 메서드
     public void addOrderItem(OrderItem orderItem) {
@@ -106,27 +133,6 @@ public class Order {
 
 
 
-    //주문 취소
-    public void cancel() {
-        if (this.status == OrderStatus.PAID) {
-            throw new IllegalStateException("이미 결제 완료된 주문은 취소할 수 없습니다.");
-        }
-        this.status = OrderStatus.CANCELLED;
-        for (OrderItem orderItem : orderItems) {
-            Item item = orderItem.getItem();
-            item.addStock(orderItem.getQuantity());
-        }
-    }
-
-    /**
-     *  결제 완료 처리
-     */
-    public void completePayment() {
-        if (this.status != OrderStatus.CREATED) {
-            throw new IllegalStateException("이미 결제 완료되었거나 취소된 주문입니다.");
-        }
-        this.status = OrderStatus.PAID;
-    }
 
 
 }

@@ -1,50 +1,52 @@
 package toyproject.market.backend.api;
 
 import io.swagger.v3.oas.annotations.Operation;
+import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import toyproject.market.backend.domain.Order;
+import toyproject.market.backend.dto.ResponseDto;
 import toyproject.market.backend.dto.order.OrderResponseDto;
-import toyproject.market.backend.login.SessionConst;
-import toyproject.market.backend.service.ItemService;
-import toyproject.market.backend.service.MemberService;
 import toyproject.market.backend.service.OrderService;
+import toyproject.market.backend.service.SessionService;
 
-import java.util.List;
 
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/api/orders")
 public class OrderApiController {
 
-    private final MemberService memberService;
     private final OrderService orderService;
-    private final ItemService itemService;
+    private final SessionService sessionService;
 
     /**
      * 장바구니 기반 주문 생성
      */
     @Operation(summary = "장바구니 기반 주문", description = "장바구니 기반 주문 입니다.")
     @PostMapping
-    public ResponseEntity<String> createOrder(
-            @CookieValue(value = SessionConst.SESSION_ID, required = false) String sessionId) {
+    public ResponseEntity<ResponseDto<OrderResponseDto>> createOrder(HttpServletRequest request) {
 
-        if (sessionId == null) {
-            return ResponseEntity.status(401).body("로그인이 필요합니다.");
+        if (!sessionService.isLoggedIn(request)) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                    .body(new ResponseDto<>("로그인이 필요합니다.", "401", null));
         }
 
+        String email = sessionService.getUserFromSession(request);
+        String sessionId = sessionService.getSessionId(request);
+
         try {
-            orderService.orderCartItems(sessionId);
-            return ResponseEntity.ok("주문이 완료되었습니다.");
+            Order order = orderService.orderCartItems(sessionId);
+            OrderResponseDto orderResponseDto = new OrderResponseDto(order);
+            return ResponseEntity.ok(new ResponseDto<>("주문 성공", "200", orderResponseDto));
         } catch (IllegalArgumentException e) {
-            return ResponseEntity.badRequest().body("주문실패: " + e.getMessage());
+            return ResponseEntity.badRequest()
+                    .body(new ResponseDto<>("주문 실패", "400 : " + e.getMessage(), null));
         }
 
     }
 
-    /**
-     * 주문 조회
-     */
 
 
 

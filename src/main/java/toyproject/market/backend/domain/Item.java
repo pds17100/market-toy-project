@@ -1,5 +1,6 @@
 package toyproject.market.backend.domain;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -36,6 +37,7 @@ public class Item {
 
     @CreatedDate
     @Column(updatable = false)
+    @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm")
     private LocalDateTime createdDate;
 
     @OneToMany(mappedBy = "item", cascade = CascadeType.ALL, orphanRemoval = true)
@@ -136,13 +138,6 @@ public class Item {
     /**
      * 할인 적용된 가격 계산
      */
-/*    public int getEffectivePrice() {
-        if (discount != null && discount.isActive()) {
-            return discount.getDiscountedPrice();
-        }
-        return price;
-    }*/
-
     public int getEffectivePrice() {
         if (discount != null && discount.isActive()) {
             return discount.getDiscountedPrice(price);
