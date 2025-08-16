@@ -15,5 +15,4 @@ public interface DiscountRepository extends JpaRepository<Discount, Long> {
     @Query("SELECT d FROM Discount d JOIN FETCH d.item")
     List<Discount> findAllWithItem();
 
-
 }
