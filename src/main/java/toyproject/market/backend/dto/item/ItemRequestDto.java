@@ -13,6 +13,7 @@ import java.time.LocalDateTime;
 public class ItemRequestDto {
 
     private String name;
+    private String brand;
     private int price;
     private int stockQuantity;
     private String explains;
@@ -29,6 +30,7 @@ public class ItemRequestDto {
 
     public ItemRequestDto(Item item) {
         this.name = item.getName();
+        this.brand = item.getBrand();
         this.price = item.getPrice();
         this.stockQuantity = item.getStockQuantity();
         this.explains = item.getExplains();
@@ -44,7 +46,7 @@ public class ItemRequestDto {
     }*/
 
     public Item toEntity() {    //Dto -> Entity
-        return new Item(name, price, stockQuantity);
+        return new Item(name, brand, price, stockQuantity);
     }
 
 

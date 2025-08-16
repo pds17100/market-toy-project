@@ -10,6 +10,7 @@ public class ItemResponseDto {
 
     private Long id;
     private String name;
+    private String brand;
     private int price;
     private int stockQuantity;
     private String imageUrl;
@@ -26,6 +27,7 @@ public class ItemResponseDto {
     public ItemResponseDto(Item item) {
         this.id = item.getId();
         this.name = item.getName();
+        this.brand = item.getBrand();
         this.price = item.getPrice();
         this.stockQuantity = item.getStockQuantity();
         this.imageUrl = item.getImageUrl();

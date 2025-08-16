@@ -27,14 +27,12 @@ public class LoginService {
     public LoginResponseDto login(LoginRequestDto loginRequestDto) {
 
         //이메일 존재 검증
-        Optional<Member> memberOpt = memberRepository.findByEmail(loginRequestDto.getEmail());
+        Member member = memberRepository.findByEmail(loginRequestDto.getEmail())
+                .orElse(null);
 
-        if (memberOpt.isEmpty()) {
+        if (member == null) {
             return LoginResponseDto.memberNotFound();
         }
-
-        Member member = memberOpt.get();
-
 
         //비밀번호 검증
         if (!passwordEncoder.matches(loginRequestDto.getPassword(), member.getPassword())) {

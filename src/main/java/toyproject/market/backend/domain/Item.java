@@ -24,6 +24,7 @@ public class Item {
     private Long id;
 
     private String name;
+    private String brand;
     private int price;
     private int stockQuantity;
 
@@ -58,8 +59,9 @@ public class Item {
     /**
      *  Item 등록 생성자 (이미지 X)
      */
-    public Item(String name, int price, int stockQuantity) {
+    public Item(String name, String brand, int price, int stockQuantity) {
         this.name = name;
+        this.brand = brand;
         this.price = price;
         this.stockQuantity = stockQuantity;
     }
@@ -67,8 +69,9 @@ public class Item {
     /**
      * Item 등록 생성자 (상품 상세 설명 추가)
      */
-    public Item(String name, int price, int stockQuantity, String explains) {
+    public Item(String name, String brand, int price, int stockQuantity, String explains) {
         this.name = name;
+        this.brand = brand;
         this.price = price;
         this.stockQuantity = stockQuantity;
         this.explains = explains;

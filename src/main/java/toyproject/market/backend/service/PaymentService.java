@@ -68,7 +68,7 @@ public class PaymentService {
     }
 
     private void validatePaymentInfo(PaymentInfoResponse paymentInfo, PaymentVerificationRequestDto request) {    // 결제 상태 확인
-        if (!"paid".equals(paymentInfo.getStatus())) {
+        if (!"PAID".equals(paymentInfo.getStatus())) {
             throw PaymentVerificationException.paymentNotCompleted();
         }
 
@@ -94,33 +94,6 @@ public class PaymentService {
         }
 
     }
-
-
-
-
-
-
-/*    @Transactional
-    public void completePayment(String impUid, String merchantUid) {
-        // 1. PortOne에서 결제 정보 조회
-        PaymentInfoResponse paymentInfo = portOneApiClient.getPaymentInfo(impUid);
-
-        // 2. 주문 정보 조회
-        Order order = orderRepository.findByMerchantUid(merchantUid)
-                .orElseThrow(() -> new IllegalArgumentException("주문을 찾을 수 없습니다."));
-
-        // 3. 결제 금액과 주문 금액 비교
-        if (paymentInfo.getAmount() != order.getTotalPrice()) {
-            throw new IllegalStateException("결제 금액이 주문 금액과 일치하지 않습니다.");
-        }
-
-        // 4. Payment 엔티티 저장
-        Payment payment = Payment.create(order, paymentInfo);
-        paymentRepository.save(payment);
-
-        // 5. 주문 상태 변경
-        order.completePayment();
-    }*/
 
 
 

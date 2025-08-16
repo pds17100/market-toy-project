@@ -8,7 +8,7 @@ import toyproject.market.backend.domain.Member;
 import toyproject.market.backend.domain.Role;
 import toyproject.market.backend.repository.MemberRepository;
 
-//@Component
+@Component
 @RequiredArgsConstructor
 public class InitMember {
 

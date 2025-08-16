@@ -2,6 +2,8 @@ package toyproject.market.backend.admin.restcontroller;
 
 import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -10,6 +12,7 @@ import org.springframework.web.multipart.MultipartFile;
 import toyproject.market.backend.admin.dto.item.ItemRegisterResponseDto;
 import toyproject.market.backend.dto.item.ItemRequestDto;
 import toyproject.market.backend.dto.item.ItemResponseDto;
+import toyproject.market.backend.dto.page.PageResponse;
 import toyproject.market.backend.service.ItemService;
 
 import java.util.List;
@@ -25,9 +28,14 @@ public class AdminItemController {
      * 모든 상품 조회
      */
     @GetMapping
-    public ResponseEntity<List<ItemResponseDto>> findItems() {
-        List<ItemResponseDto> items = itemService.findAllItemDtos();
-        return ResponseEntity.ok(items);
+    public ResponseEntity<PageResponse<ItemResponseDto>> findItems(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size) {
+
+        Page<ItemResponseDto> items = itemService.findItemDtoByPage(PageRequest.of(page, size));
+
+        PageResponse<ItemResponseDto> response = PageResponse.of(items);
+        return ResponseEntity.ok(response);
     }
 
     /**
