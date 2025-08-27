@@ -6,13 +6,13 @@ import org.springframework.stereotype.Component;
 import toyproject.market.backend.domain.Category;
 import toyproject.market.backend.repository.CategoryRepository;
 
-@Component
+//@Component
 @RequiredArgsConstructor
 public class InitCategory {
 
     private final CategoryRepository categoryRepository;
 
-    @PostConstruct
+//    @PostConstruct
     public void InitCategory() {
         Category top = new Category("상의");
         Category bottom = new Category("하의");
