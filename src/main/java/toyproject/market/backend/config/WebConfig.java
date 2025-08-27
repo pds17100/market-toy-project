@@ -1,5 +1,6 @@
 package toyproject.market.backend.config;
 
+import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
@@ -14,15 +15,12 @@ import toyproject.market.backend.interceptor.LoginCheckInterceptor;
  */
 
 @Configuration
+@RequiredArgsConstructor
 public class WebConfig implements WebMvcConfigurer {
 
     private final LoginCheckInterceptor loginCheckInterceptor;
     private final AdminCheckInterceptor adminCheckInterceptor;
 
-    public WebConfig(LoginCheckInterceptor loginCheckInterceptor, AdminCheckInterceptor adminCheckInterceptor) {
-        this.loginCheckInterceptor = loginCheckInterceptor;
-        this.adminCheckInterceptor = adminCheckInterceptor;
-    }
 
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
@@ -34,9 +32,9 @@ public class WebConfig implements WebMvcConfigurer {
                         //테스트용
                         "/", "/login", "/logout", "/members/new",
                         //api
-                        "/api/login",  "/api/members/new", "/api/items", "/api/members/getMembers",
+                        "/api/login",  "/api/members/new", "/api/items/**", "/api/members/getMembers", "/api/search", "/api/categories/**",
                         //admin
-                        "/admin/new", "/admin/**", "/admin/items", "/api/items",
+                        "/admin/new", "/admin/**", "/admin/items",
                         //etc
                         "/css/**", "/js/**", "/images/**", "/uploads/**", "/swagger-ui/**", "/v3/**");
 
@@ -46,9 +44,12 @@ public class WebConfig implements WebMvcConfigurer {
                 .addPathPatterns("/admin/**")
                 // "/admin/**" 제외 상태!
                 .excludePathPatterns(
-                        "/admin/new", "/admin/items", "/admin/login", "/api/**",
+                        //admin
+                        "/admin/new", "/admin/items", "/admin/login", "/admin/title",
+                        //api
+                        "/api/**",
                         //etc
-                        "/images/**", "/uploads/**", "/swagger-ui/**", "/v3/**");
+                        "/css/**", "/js/**", "/images/**", "/uploads/**", "/swagger-ui/**", "/v3/**");
 
     }
 
@@ -56,6 +57,9 @@ public class WebConfig implements WebMvcConfigurer {
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
         registry.addResourceHandler("/images/**")
                 .addResourceLocations("file:" + System.getProperty("user.dir") + "/upload/images/");
+
+        registry.addResourceHandler("/title/**")
+                .addResourceLocations("file:" + System.getProperty("user.dir") + "/upload/title/");
     }
 
     @Override
