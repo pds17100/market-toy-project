@@ -13,7 +13,7 @@ import toyproject.market.backend.repository.CartRepository;
 import toyproject.market.backend.repository.ItemRepository;
 import toyproject.market.backend.repository.MemberRepository;
 
-//@Component
+@Component
 @RequiredArgsConstructor
 public class InitCart {
 
@@ -22,7 +22,7 @@ public class InitCart {
     private final ItemRepository itemRepository;
 
     //애플리케이션이 완전히 시작 후 실행
-//    @EventListener(ApplicationReadyEvent.class)
+    @EventListener(ApplicationReadyEvent.class)
     public void InitCart() {
         Member member = memberRepository.findByEmail("admin@1256")
                 .orElseThrow(() -> new IllegalArgumentException("회원을 찾을수 없습니다."));

@@ -8,14 +8,14 @@ import toyproject.market.backend.domain.Member;
 import toyproject.market.backend.domain.Role;
 import toyproject.market.backend.repository.MemberRepository;
 
-//@Component
+@Component
 @RequiredArgsConstructor
 public class InitMember {
 
     private final MemberRepository memberRepository;
     private final PasswordEncoder passwordEncoder;
 
-//    @PostConstruct
+    @PostConstruct
     public void initMember() {
         initAdmin();
         initUser1();
