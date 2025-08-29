@@ -8,11 +8,51 @@ import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 import toyproject.market.backend.login.SessionConst;
 
+import java.util.UUID;
+import java.util.concurrent.TimeUnit;
+
 @Service
 @RequiredArgsConstructor
 public class SessionService {
 
     private final RedisTemplate<String, Object> redisTemplate;
+
+    /**
+     *  로그인 시 세션 생성 및 쿠키 설정
+     */
+    public String createSession(String email, HttpServletResponse response) {
+        String existingSessionId = (String) redisTemplate.opsForValue().get(email);
+        String sessionId;
+
+        // 세션이 이미 존재하면 기존 sessionId를 유지하고 TTL만 갱신
+        if (existingSessionId != null) {
+            sessionId = existingSessionId;
+            redisTemplate.opsForValue().set(sessionId, email, 7, TimeUnit.DAYS);
+            redisTemplate.opsForValue().set(email, sessionId, 7, TimeUnit.DAYS);
+        } else {
+            // 새로운 세션 생성
+            sessionId = UUID.randomUUID().toString();
+            redisTemplate.opsForValue().set(sessionId, email, 7, TimeUnit.DAYS);
+            redisTemplate.opsForValue().set(email, sessionId, 7, TimeUnit.DAYS);
+        }
+
+        // 쿠키 설정
+        createSessionCookie(sessionId, response);
+
+        return sessionId;
+    }
+
+    /**
+     * 세션 쿠키 생성
+     */
+    private void createSessionCookie(String sessionId, HttpServletResponse response) {
+        Cookie sessionCookie = new Cookie(SessionConst.SESSION_ID, sessionId);
+        sessionCookie.setPath("/");
+        sessionCookie.setHttpOnly(true);
+        sessionCookie.setMaxAge(7 * 24 * 60 * 60); // 7일 (초 단위)
+        response.addCookie(sessionCookie);
+    }
+
 
     /**
      *  쿠키로 이메일 찾기
@@ -79,6 +119,7 @@ public class SessionService {
             System.err.println("로그아웃 중 오류 발생: " + e.getMessage());
             return false;
         }
+
     }
 
     /**
