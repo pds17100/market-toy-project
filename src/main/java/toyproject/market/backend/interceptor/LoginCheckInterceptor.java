@@ -10,8 +10,6 @@ import org.springframework.web.servlet.HandlerInterceptor;
 import toyproject.market.backend.login.SessionConst;
 import toyproject.market.backend.service.SessionService;
 
-
-//@Configuration
 @Component
 @RequiredArgsConstructor
 public class LoginCheckInterceptor implements HandlerInterceptor {
@@ -40,24 +38,6 @@ public class LoginCheckInterceptor implements HandlerInterceptor {
 
         return true;
 
-/*        String requestURI = request.getRequestURI();
-
-        if (requestURI.equals("/login") || requestURI.equals("/api/login")) {
-            return true;
-        }
-
-        Object loginMember = request.getSession().getAttribute(SessionConst.SESSION_ID);
-
-
-        if (loginMember == null) {
-            response.sendRedirect("/login");
-            return false;
-        }
-
-        return true;*/
-
-
     }
-
 
 }

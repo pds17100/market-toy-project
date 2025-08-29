@@ -3,11 +3,12 @@ package toyproject.market.backend.interceptor;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.stereotype.Component;
 import org.springframework.web.servlet.HandlerInterceptor;
 import toyproject.market.backend.domain.Member;
 import toyproject.market.backend.login.SessionConst;
 
-@Configuration
+@Component
 public class AdminCheckInterceptor implements HandlerInterceptor {
 
     @Override

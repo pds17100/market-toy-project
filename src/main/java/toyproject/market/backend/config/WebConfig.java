@@ -32,7 +32,8 @@ public class WebConfig implements WebMvcConfigurer {
                         //테스트용
                         "/", "/login", "/logout", "/members/new",
                         //api
-                        "/api/login",  "/api/members/new", "/api/items/**", "/api/members/getMembers", "/api/search", "/api/categories/**",
+                        "/api/login",  "/api/members/new", "/api/items/**", "/api/members/getMembers", "/api/search",
+                        "/api/categories/**", "/api/auth/check", "/api/logout",
                         //admin
                         "/admin/new", "/admin/**", "/admin/items",
                         //etc

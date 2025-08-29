@@ -6,7 +6,11 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import toyproject.market.backend.dto.ResponseDto;
+import toyproject.market.backend.dto.auth.AuthResponseDto;
 import toyproject.market.backend.service.SessionService;
+
+import java.util.HashMap;
 import java.util.Map;
 
 @RestController
@@ -17,38 +21,14 @@ public class AuthApiController {
     private final SessionService sessionService;
 
     @GetMapping("/check")
-    public ResponseEntity<?> checkLoginStatus(HttpServletRequest request) {
+    public ResponseEntity<ResponseDto<AuthResponseDto>> checkLoginStatus(HttpServletRequest request) {
         boolean isLoggedIn = sessionService.isLoggedIn(request);
-        return ResponseEntity.ok(Map.of("로그인 되었습니다.", isLoggedIn));
-    }
-
-    @PostMapping("/logout")
-    public ResponseEntity<?> logout(
-            @CookieValue(value = "sessionId", required = false) String sessionId, HttpServletResponse response) {
-
-        try {
-            if (sessionId == null) {
-                return ResponseEntity.badRequest()
-                        .body(Map.of(
-                                "success", false,
-                                "message", "로그인 상태가 아닙니다."
-                        ));
-            }
-
-            boolean logoutSuccess = sessionService.logout(sessionId, response);
-
-            return ResponseEntity.ok()
-                    .body(Map.of(
-                            "success", logoutSuccess,
-                            "message", logoutSuccess ? "로그아웃 성공" : "로그아웃 실패"
-                    ));
-
-        } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                    .body(Map.of(
-                            "success", false,
-                            "message", "서버 오류가 발생했습니다."
-                    ));
+        if (isLoggedIn) {
+            String email = sessionService.getUserFromSession(request);
+            AuthResponseDto authResponseDto = new AuthResponseDto(isLoggedIn, email);
+            return ResponseEntity.ok(new ResponseDto<>("로그인된 사용자입니다.", "200", authResponseDto));
+        } else {
+            return ResponseEntity.ok(new ResponseDto<>("로그인이 필요합니다.", "200", new AuthResponseDto(isLoggedIn)));
         }
 
     }
