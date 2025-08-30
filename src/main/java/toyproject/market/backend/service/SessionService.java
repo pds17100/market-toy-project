@@ -21,25 +21,33 @@ public class SessionService {
      *  로그인 시 세션 생성 및 쿠키 설정
      */
     public String createSession(String email, HttpServletResponse response) {
-        String existingSessionId = (String) redisTemplate.opsForValue().get(email);
-        String sessionId;
 
-        // 세션이 이미 존재하면 기존 sessionId를 유지하고 TTL만 갱신
-        if (existingSessionId != null) {
-            sessionId = existingSessionId;
-            redisTemplate.opsForValue().set(sessionId, email, 7, TimeUnit.DAYS);
-            redisTemplate.opsForValue().set(email, sessionId, 7, TimeUnit.DAYS);
-        } else {
-            // 새로운 세션 생성
-            sessionId = UUID.randomUUID().toString();
-            redisTemplate.opsForValue().set(sessionId, email, 7, TimeUnit.DAYS);
-            redisTemplate.opsForValue().set(email, sessionId, 7, TimeUnit.DAYS);
+        try {
+
+            String existingSessionId = (String) redisTemplate.opsForValue().get(email);
+            String sessionId;
+
+            // 세션이 이미 존재하면 기존 sessionId를 유지하고 TTL만 갱신
+            if (existingSessionId != null) {
+                sessionId = existingSessionId;
+                redisTemplate.opsForValue().set(sessionId, email, 7, TimeUnit.DAYS);
+                redisTemplate.opsForValue().set(email, sessionId, 7, TimeUnit.DAYS);
+            } else {
+                // 새로운 세션 생성
+                sessionId = UUID.randomUUID().toString();
+                redisTemplate.opsForValue().set(sessionId, email, 7, TimeUnit.DAYS);
+                redisTemplate.opsForValue().set(email, sessionId, 7, TimeUnit.DAYS);
+            }
+
+            // 쿠키 설정
+            createSessionCookie(sessionId, response);
+
+            return sessionId;
+        } catch (Exception e) {
+            e.printStackTrace();
+            throw new RuntimeException("세션 생성 실패");
         }
 
-        // 쿠키 설정
-        createSessionCookie(sessionId, response);
-
-        return sessionId;
     }
 
     /**

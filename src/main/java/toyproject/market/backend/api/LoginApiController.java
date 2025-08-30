@@ -23,27 +23,33 @@ import java.util.concurrent.TimeUnit;
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/api")
-@CrossOrigin(origins = "http://localhost:3000")
+@CrossOrigin(origins = "http://localhost:3000", allowCredentials = "true")
 public class LoginApiController {
 
     private final LoginService loginService;
     private final SessionService sessionService;
 
     /**
-     *  로그인 시도 후 로그인 정보가 맞으면 redis에 sessionId와 email을 저장
+     * 로그인 시도 후 로그인 정보가 맞으면 redis에 sessionId와 email을 저장
      */
     @Operation(summary = "로그인", description = "로그인 입니다.")
     @PostMapping("/login")
     public ResponseEntity<LoginResponseDto> login(@Valid @RequestBody LoginRequestDto loginRequestDto, HttpServletResponse response) {
-        LoginResponseDto loginMember = loginService.login(loginRequestDto);
+        try {
+            LoginResponseDto loginMember = loginService.login(loginRequestDto);
 
-        if (!loginMember.getRsltCd().equals("200")) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(loginMember);
+            if (!loginMember.getRsltCd().equals("200")) {
+                return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(loginMember);
+            }
+
+            String sessionId = sessionService.createSession(loginMember.getEmail(), response);
+            loginMember.setSessionId(sessionId);
+            return ResponseEntity.ok(loginMember);
+        } catch (Exception e) {
+            e.printStackTrace();
+            LoginResponseDto errorResponse = new LoginResponseDto("서버 오류 발생", "500");
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(errorResponse);
         }
-
-        String sessionId = sessionService.createSession(loginMember.getEmail(), response);
-        loginMember.setSessionId(sessionId);
-        return ResponseEntity.ok(loginMember);
 
     }
 
