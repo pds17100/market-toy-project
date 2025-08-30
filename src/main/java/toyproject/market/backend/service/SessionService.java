@@ -51,6 +51,7 @@ public class SessionService {
         sessionCookie.setHttpOnly(true);
         sessionCookie.setMaxAge(7 * 24 * 60 * 60); // 7일 (초 단위)
         response.addCookie(sessionCookie);
+        response.addCookie(sessionCookie);
     }
 
 
