@@ -52,10 +52,10 @@ public class SessionService {
         sessionCookie.setSecure(true);
         sessionCookie.setMaxAge(7 * 24 * 60 * 60); // 7일 (초 단위)
 //        response.addCookie(sessionCookie);
-        // SameSite=None 설정 (크로스 도메인 쿠키용)
+
         response.setHeader("Set-Cookie",
-                sessionCookie.getName() + "=" + sessionCookie.getValue() +
-                        "; Path=/; Max-Age=" + sessionCookie.getMaxAge() +
+                SessionConst.SESSION_ID + "=" + sessionId +
+                        "; Path=/; Max-Age=" + (7 * 24 * 60 * 60) +
                         "; HttpOnly; Secure; SameSite=None");
     }
 
