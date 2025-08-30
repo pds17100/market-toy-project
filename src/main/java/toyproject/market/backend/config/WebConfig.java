@@ -45,6 +45,8 @@ public class WebConfig implements WebMvcConfigurer {
                 .addPathPatterns("/admin/**")
                 // "/admin/**" 제외 상태!
                 .excludePathPatterns(
+                        //테스트용
+                        "/", "/login", "/logout", "/members/new",
                         //admin
                         "/admin/new", "/admin/items", "/admin/login", "/admin/title",
                         //api
