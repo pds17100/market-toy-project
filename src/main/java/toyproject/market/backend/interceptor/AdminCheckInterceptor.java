@@ -24,7 +24,7 @@ public class AdminCheckInterceptor implements HandlerInterceptor {
                 response.setContentType("application/json;charset=UTF-8");
                 response.getWriter().write("{\"message\":\"로그인이 필요합니다.\"}");
             } else {
-                response.sendRedirect("/login");
+//                response.sendRedirect("/login");
             }
             return false;
         }

@@ -31,7 +31,7 @@ public class LoginCheckInterceptor implements HandlerInterceptor {
                 response.getWriter().write("{\"message\":\"로그인이 필요합니다.\"}");
             } else {
                 //웹 요청 : 리다이렉트
-                response.sendRedirect("/login");
+//                response.sendRedirect("/login");
             }
             return false;
         }
