@@ -8,13 +8,13 @@ import org.springframework.transaction.annotation.Transactional;
 import toyproject.market.backend.domain.Title;
 import toyproject.market.backend.repository.TitleRepository;
 
-@Component
+//@Component
 @RequiredArgsConstructor
 public class InitTitle {
 
     private final TitleRepository titleRepository;
 
-    @EventListener(ApplicationReadyEvent.class)
+//    @EventListener(ApplicationReadyEvent.class)
     @Transactional
     public void initTitle() {
         Title title1 = new Title("title1");
