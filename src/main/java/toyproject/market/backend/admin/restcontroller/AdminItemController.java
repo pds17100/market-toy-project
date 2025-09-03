@@ -27,6 +27,7 @@ public class AdminItemController {
     /**
      * 모든 상품 조회
      */
+    @Operation(summary = "모든 상품 조회", description = "모든 상품 조회 입니다.")
     @GetMapping
     public ResponseEntity<PageResponse<ItemResponseDto>> findItems(
             @RequestParam(defaultValue = "0") int page,

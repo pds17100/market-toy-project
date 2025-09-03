@@ -32,7 +32,8 @@ public class AdminCategoryController {
     /**
      * 카테고리별 상품 조회
      */
-    @GetMapping("/categories/{categoryId}/items")
+    @Operation(summary = "카테고리별 상품 조회", description = "카테고리별 상품 조회 입니다.")
+    @GetMapping("/categories/{categoryId}")
     public ResponseEntity<List<ItemResponseDto>> getItemsByCategory(@PathVariable("categoryId") Long categoryId) {
         List<ItemResponseDto> items = itemService.findItemsByCategory(categoryId);
         return ResponseEntity.ok(items);

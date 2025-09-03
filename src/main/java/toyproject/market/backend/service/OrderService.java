@@ -66,9 +66,6 @@ public class OrderService {
         Order order = Order.createOrderFromCart(member, cartItems);
         orderRepository.save(order);
 
-/*        cartItems.forEach(item -> item.getItem().removeStock(item.getQuantity()));
-        cart.getCartItems().clear();*/
-
         return order;
     }
 

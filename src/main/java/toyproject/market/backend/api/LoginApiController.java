@@ -56,6 +56,7 @@ public class LoginApiController {
     /**
      * 로그아웃 - SessionService 사용
      */
+    @Operation(summary = "로그아웃", description = "로그아웃 입니다.")
     @PostMapping("/logout")
     public ResponseEntity<ResponseDto<Void>> logout(HttpServletRequest request, HttpServletResponse response) {
         String sessionId = sessionService.getSessionId(request);

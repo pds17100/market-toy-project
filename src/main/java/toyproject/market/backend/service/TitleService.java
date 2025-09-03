@@ -5,15 +5,20 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 import toyproject.market.backend.admin.dto.title.TitleRequestDto;
+import toyproject.market.backend.admin.dto.title.TitleResponseDto;
 import toyproject.market.backend.domain.Title;
+import toyproject.market.backend.dto.member.MemberResponseDto;
 import toyproject.market.backend.repository.TitleRepository;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.List;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
+@Transactional(readOnly = true)
 public class TitleService {
 
     private final TitleRepository titleRepository;
@@ -52,6 +57,15 @@ public class TitleService {
         } catch (IOException e) {
             throw new RuntimeException("이미지 저장 실패", e);
         }
+    }
+
+
+    public List<TitleResponseDto> findAllTitleDtos() {
+        List<Title> titles = titleRepository.findAll();
+        List<TitleResponseDto> titleDtos = titles.stream()
+                .map(TitleResponseDto::new)
+                .collect(Collectors.toList());
+        return titleDtos;
     }
 
 }

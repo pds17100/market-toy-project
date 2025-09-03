@@ -60,6 +60,7 @@ public class MemberApiController {
     /**
      * 회원정보 수정
      */
+    @Operation(summary = "회원 정보 수정", description = "회원 정보 수정 입니다. (주소, 전화번호만 수정 가능)")
     @PutMapping("/update")
     public ResponseEntity<MemberResponseDto> updateMemberInfo(
             @RequestBody @Valid MemberUpdateRequestDto requestDto,

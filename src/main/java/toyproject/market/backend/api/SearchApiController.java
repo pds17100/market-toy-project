@@ -1,5 +1,6 @@
 package toyproject.market.backend.api;
 
+import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -19,6 +20,7 @@ public class SearchApiController {
 
     private final SearchService searchService;
 
+    @Operation(summary = "상품 검색", description = "상품 검색 입니다.")
     @GetMapping("/search")
     public ResponseEntity<PageResponse<ItemResponseDto>> searchItems(
             @RequestParam(required = false) String keyword,

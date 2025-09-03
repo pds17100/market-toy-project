@@ -1,5 +1,6 @@
 package toyproject.market.backend.api;
 
+import io.swagger.v3.oas.annotations.Operation;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
@@ -20,6 +21,7 @@ public class AuthApiController {
 
     private final SessionService sessionService;
 
+    @Operation(summary = "로그인 확인용", description = "로그인 중인지 아닌지 확인할 수 있습니다.")
     @GetMapping("/check")
     public ResponseEntity<ResponseDto<AuthResponseDto>> checkLoginStatus(HttpServletRequest request) {
         boolean isLoggedIn = sessionService.isLoggedIn(request);
