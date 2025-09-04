@@ -35,7 +35,7 @@ public class LoginController {
         return "login/loginForm";
     }
 
-/*    @PostMapping("/login")  //로그인시도
+    @PostMapping("/login")  //로그인시도
     public String login(@Valid @ModelAttribute("loginRequestDto") LoginRequestDto loginRequestDto, BindingResult bindingResult,
                                 @RequestParam(name = "redirectURL", defaultValue = "/") String redirectURL,
                                 HttpServletResponse response) {
@@ -59,10 +59,10 @@ public class LoginController {
         response.addCookie(sessionCookie);
 
         return "redirect:" + redirectURL;
-    }*/
+    }
 
 
-/*    @PostMapping("/logout")
+    @PostMapping("/logout")
     public String logout(@CookieValue(value = "sessionId", required = false) String sessionId, HttpServletResponse response) {
 
         //redis 에서 세션 삭제
@@ -77,6 +77,6 @@ public class LoginController {
 
         }
         return "redirect:/";
-    }*/
+    }
 
 }
