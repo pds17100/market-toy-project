@@ -9,7 +9,6 @@ import toyproject.market.backend.dto.category.CategoryResponseDto;
 import toyproject.market.backend.repository.CategoryRepository;
 
 import java.util.List;
-import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Service
@@ -19,7 +18,7 @@ public class CategoryService {
     private final CategoryRepository categoryRepository;
 
     @Transactional
-    public Long createCategory(CategoryRequestDto requestDto) {
+    public CategoryResponseDto createCategory(CategoryRequestDto requestDto) {
         Category category = new Category(requestDto.getName());
 
         if (requestDto.getParentId() != null) {
@@ -28,7 +27,7 @@ public class CategoryService {
             category.setParent(parent);
         }
 
-        return categoryRepository.save(category).getId();
+        return new CategoryResponseDto(categoryRepository.save(category));
     }
 
     /**
