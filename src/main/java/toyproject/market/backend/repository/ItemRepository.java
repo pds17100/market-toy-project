@@ -36,4 +36,15 @@ public interface ItemRepository extends JpaRepository<Item, Long> {
 
     @EntityGraph(attributePaths = "discount")
     Page<Item> findAll(Pageable pageable);
+
+
+    /**
+     * 여러 카테고리 ID로 상품 조회 (ItemCategory 중간 테이블 거쳐서)
+     */
+    @Query("SELECT DISTINCT i FROM Item i " +
+            "JOIN i.itemCategories ic " +
+            "WHERE ic.category.id IN :categoryIds")
+    List<Item> findByCategoryIds(@Param("categoryIds") List<Long> categoryIds);
+
+
 }

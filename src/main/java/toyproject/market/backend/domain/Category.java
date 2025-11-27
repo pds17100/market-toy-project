@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.BatchSize;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -26,15 +27,21 @@ public class Category {
     @JoinColumn(name = "parent_id")
     private Category parent;
 
+    @Column(unique = true, nullable = false)
+    private String code;
+
+    @BatchSize(size = 100)
     @OneToMany(mappedBy = "parent", cascade = CascadeType.ALL)
     private List<Category> child = new ArrayList<>();
 
+    @BatchSize(size = 100)
     @OneToMany(mappedBy = "category")
     private List<ItemCategory> itemCategories = new ArrayList<>();
 
 
-    public Category(String name) {
+    public Category(String name, String code) {
         this.name = name;
+        this.code = code;
     }
 
     public void setParent(Category parent) {

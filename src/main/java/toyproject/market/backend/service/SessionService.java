@@ -6,6 +6,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
+import toyproject.market.backend.domain.Member;
 import toyproject.market.backend.login.SessionConst;
 
 import java.util.UUID;
@@ -51,21 +52,32 @@ public class SessionService {
     }
 
     /**
-     * 세션 쿠키 생성
+     * 세션 쿠키 생성 (개발 환경 = Lax, 배포 환경 = Secure 설정, None)
      */
     private void createSessionCookie(String sessionId, HttpServletResponse response) {
-        Cookie sessionCookie = new Cookie(SessionConst.SESSION_ID, sessionId);
+        //직접 setHeader 코드로 대체
+/*      Cookie sessionCookie = new Cookie(SessionConst.SESSION_ID, sessionId);
         sessionCookie.setPath("/");
         sessionCookie.setHttpOnly(true);
-        sessionCookie.setSecure(true);
+        sessionCookie.setSecure(false);
         sessionCookie.setMaxAge(7 * 24 * 60 * 60); // 7일 (초 단위)
-//        response.addCookie(sessionCookie);
+        response.addCookie(sessionCookie);*/
 
+        //개발환경에서는 Secure 지우고 SameSite=Lax 설정
         response.setHeader("Set-Cookie",
                 SessionConst.SESSION_ID + "=" + sessionId +
                         "; Path=/; Max-Age=" + (7 * 24 * 60 * 60) +
-                        "; HttpOnly; Secure; SameSite=None");
+                        "; HttpOnly; SameSite=Lax");
+
+
+        //배포할때는 Secure과 SameSite=None 설정!!
+/*        response.setHeader("Set-Cookie",
+                SessionConst.SESSION_ID + "=" + sessionId +
+                        "; Path=/; Max-Age=" + (7 * 24 * 60 * 60) +
+                        "; HttpOnly; Secure; SameSite=None");*/
+
     }
+
 
 
     /**
@@ -90,6 +102,7 @@ public class SessionService {
     public boolean isLoggedIn(HttpServletRequest request) {
         return getUserFromSession(request) != null;
     }
+
 
     /**
      *  쿠키로 세션 id 출력

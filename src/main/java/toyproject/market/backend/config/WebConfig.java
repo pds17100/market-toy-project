@@ -29,16 +29,18 @@ public class WebConfig implements WebMvcConfigurer {
                 .order(1)
                 .addPathPatterns("/**")
                 // "/api/**", "/api/logout" 제외 상태!
-                .excludePathPatterns(
+                // "/admin/**" 제외
+                .excludePathPatterns(   //로그인 없이 접근 가능
                         //테스트용
-                        "/", "/login", "/logout", "/members/new",
+                        "/", "/login", "/logout", "/members/new", "/members",
                         //api
-                        "/api/login",  "/api/members/new", "/api/items/**", "/api/members/getMembers", "/api/search",
-                        "/api/categories/**", "/api/auth/check", "/api/logout",
+                        "/api/login",  "/api/members/new", "/api/items/**", "/api/members/getMembers", "/api/search/**",
+                        "/api/categories/**", "/api/auth/check", "/api/logout", "/api/title", "/api/payment/**",
+                        "/api/cart",
                         //admin
-                        "/admin/new", "/admin/**", "/admin/items",
+                        "/admin/**",
                         //etc
-                        "/css/**", "/js/**", "/images/**", "/uploads/**", "/swagger-ui/**", "/v3/**");
+                        "/css/**", "/js/**", "/images/**", "/title/**", "/uploads/**", "/swagger-ui/**", "/v3/**");
 
 
         registry.addInterceptor(adminCheckInterceptor)
@@ -47,13 +49,13 @@ public class WebConfig implements WebMvcConfigurer {
                 // "/admin/**" 제외 상태!
                 .excludePathPatterns(
                         //테스트용
-                        "/", "/login", "/logout", "/members/new",
+/*                        "/", "/login", "/logout", "/members/new",
                         //admin
                         "/admin/new", "/admin/items", "/admin/login", "/admin/title",
                         //api
-                        "/api/**",
+                        "/api/**",*/
                         //etc
-                        "/css/**", "/js/**", "/images/**", "/uploads/**", "/swagger-ui/**", "/v3/**");
+                        "/css/**", "/js/**", "/images/**", "/title/**", "/uploads/**", "/swagger-ui/**", "/v3/**");
 
     }
 
@@ -77,16 +79,16 @@ public class WebConfig implements WebMvcConfigurer {
     }
 */
 
+
+
     @Override
     public void addCorsMappings(CorsRegistry registry) {
-        registry.addMapping("/**")
-                .allowedOrigins("http://localhost:3000")
-                .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
-                .allowedHeaders("*")
-                .allowCredentials(true);
+        registry.addMapping("/**")  //모든 경로에 CORS 설정을 적용
+                .allowedOrigins("http://localhost:3000")    //다른 도메인 허락
+                .allowedMethods("*")    //메서드 허락
+                .allowedHeaders("*")    //허용할 헤더 지정
+                .allowCredentials(true);    //쿠키나 인증 정보를 포함한 요청을 허용
     }
-
-
 
 
 }

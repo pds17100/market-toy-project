@@ -8,5 +8,5 @@ import lombok.Data;
 public class CategoryRequestDto {
     private String name;
     private Long parentId;
-
+    private String code;
 }

@@ -2,24 +2,28 @@ package toyproject.market.backend.admin.init;
 
 import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
+import org.springframework.context.annotation.Profile;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 import toyproject.market.backend.domain.Member;
 import toyproject.market.backend.domain.Role;
 import toyproject.market.backend.repository.MemberRepository;
 
-//@Component
+@Component
 @RequiredArgsConstructor
+@Profile("docker")
 public class InitMember {
 
     private final MemberRepository memberRepository;
     private final PasswordEncoder passwordEncoder;
 
-//    @PostConstruct
+    @PostConstruct
     public void initMember() {
-        initAdmin();
-        initUser1();
-        initUser2();
+        if (memberRepository.count() == 0) {
+            initAdmin();
+            initUser1();
+            initUser2();
+        }
     }
 
     public void initAdmin() {

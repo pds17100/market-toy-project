@@ -14,14 +14,5 @@ public class CartItemResponseDto {
     private int quantity;
     private ItemResponseDto item;
 
-/*    private Long cartItemId;
-    private Long itemId;
-    private String itemName;
-    private int originalPrice;
-    private int discountedPrice;
-    private boolean discountActive;
-    private int quantity;
-    private String imageUrl;
-    private String explains;*/
 
 }

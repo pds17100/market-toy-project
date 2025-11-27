@@ -2,43 +2,55 @@ package toyproject.market.backend.interceptor;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.stereotype.Component;
 import org.springframework.web.servlet.HandlerInterceptor;
 import toyproject.market.backend.domain.Member;
 import toyproject.market.backend.login.SessionConst;
+import toyproject.market.backend.repository.MemberRepository;
+import toyproject.market.backend.service.SessionService;
 
 @Component
+@RequiredArgsConstructor
 public class AdminCheckInterceptor implements HandlerInterceptor {
+
+    private final SessionService sessionService;
+    private final MemberRepository memberRepository;
 
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
 
         try {
-            Object sessionValue = request.getSession().getAttribute(SessionConst.SESSION_ID);
-
-            if (!(sessionValue instanceof Member)) {
-                // 로그인 안됨
+            // ✅ 세션에서 이메일 가져오기
+            String email = sessionService.getUserFromSession(request);
+            if (email == null) {
                 sendUnauthorized(response);
                 return false;
             }
 
-            Member member = (Member) sessionValue;
+            // ✅ DB에서 Member 조회
+            Member member = memberRepository.findByEmail(email)
+                    .orElse(null);
 
+            if (member == null) {
+                sendUnauthorized(response);
+                return false;
+            }
+
+            // ✅ 관리자 권한 확인
             if (!"ADMIN".equals(member.getRole().name())) {
-                // 관리자 권한 없음
                 sendForbidden(response);
                 return false;
             }
 
-            // 로그인 & 관리자 권한 모두 OK
             return true;
-
         } catch (Exception e) {
             e.printStackTrace();
             sendServerError(response, "서버 오류 발생");
             return false;
         }
+
     }
 
     private void sendUnauthorized(HttpServletResponse response) throws Exception {
@@ -60,62 +72,7 @@ public class AdminCheckInterceptor implements HandlerInterceptor {
     }
 
 
-/*    @Override
-    public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
 
-        Object adminMember = request.getSession().getAttribute(SessionConst.SESSION_ID);
-
-        boolean isApiRequest = request.getRequestURI().startsWith("/api/");
-
-        if (adminMember == null) {
-            if (isApiRequest) {
-                response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
-                response.setContentType("application/json;charset=UTF-8");
-                response.getWriter().write("{\"message\":\"로그인이 필요합니다.\"}");
-            } else {
-//                response.sendRedirect("/login");
-            }
-            return false;
-        }
-
-        Member member = (Member) adminMember;
-
-        if (!member.getRole().name().equals("ADMIN")) {
-            if (isApiRequest) {
-                response.setStatus(HttpServletResponse.SC_FORBIDDEN);
-                response.setContentType("application/json;charset=UTF-8");
-                response.getWriter().write("{\"message\":\"관리자 권한이 필요합니다.\"}");
-            } else {
-                response.setStatus(HttpServletResponse.SC_FORBIDDEN);
-                response.getWriter().write("관리자 권한이 필요 합니다.");
-            }
-            return false;
-        }
-
-        return true;
-    }*/
-
-
-
-/*    @Override
-    public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
-        Object adminMember = request.getSession().getAttribute(SessionConst.SESSION_ID);
-
-        if (adminMember == null) {
-            response.sendRedirect("/login");
-            return false;
-        }
-
-        Member member = (Member) adminMember;
-
-        if (!member.getRole().name().equals("ADMIN")) {
-            response.setStatus(HttpServletResponse.SC_FORBIDDEN);
-            response.getWriter().write("관리자 권한이 필요 합니다.");
-            return false;
-        }
-
-        return true;
-    }*/
 
 
 }

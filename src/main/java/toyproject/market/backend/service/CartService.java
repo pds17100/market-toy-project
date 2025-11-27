@@ -85,32 +85,22 @@ public class CartService {
                     );
                 }).collect(Collectors.toList());
 
-/*        return cart.getCartItems().stream()
-                .map(ci -> {
-                    Item item = ci.getItem();
-                    Discount discount = item.getDiscount();
-                    boolean active = discount != null && discount.isActive();
-                    int originalPrice = item.getPrice();
-                    int discountedPrice = active ? discount.getDiscountedPrice(originalPrice) : originalPrice;
-
-                    return new CartItemResponseDto(
-                            ci.getId(),
-                            item.getId(),
-                            item.getName(),
-                            originalPrice,
-                            discountedPrice,
-                            active,
-                            ci.getQuantity(),
-                            item.getImageUrl(),
-                            item.getExplains()
-                    );
-                }).collect(Collectors.toList());*/
-
-
-
     }
 
+    public void removeItemFromCart(String email, Long cartItemId) {
 
+        Member member = memberRepository.findByEmail(email)
+                .orElseThrow(() -> new IllegalArgumentException("사용자를 찾을수 없습니다."));
+
+        CartItem cartItem = cartItemRepository.findById(cartItemId)
+                .orElseThrow(() -> new IllegalArgumentException("장바구니 상품을 찾을 수 없습니다."));
+
+        if (!cartItem.getCart().getMember().getId().equals(member.getId())) {
+            throw new IllegalArgumentException("본인의 장바구니 상품만 삭제할 수 있습니다.");
+        }
+
+        cartItemRepository.delete(cartItem);
+    }
 
 
 }

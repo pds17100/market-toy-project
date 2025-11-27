@@ -1,11 +1,22 @@
 package toyproject.market.backend.dto.portone;
 
 import lombok.Data;
-import toyproject.market.backend.dto.payment.PaymentInfoResponse;
 
 @Data
 public class PortOnePaymentResponse {
     private int code;
     private String message;
-    private PaymentInfoResponse response;  // 내부 결제 정보 응답
+    private Response response;
+
+    @Data
+    public static class Response {
+        private String imp_uid;
+        private String merchant_uid;
+        private String pay_method;
+        private int amount;
+        private String status;  // ready, paid, failed, cancelled
+        private Long paid_at;
+        private String buyer_name;
+        private String buyer_email;
+    }
 }

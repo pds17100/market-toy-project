@@ -8,8 +8,11 @@ import java.util.Optional;
 
 @Repository
 public interface PaymentRepository extends JpaRepository<Payment, Long> {
+
     // imp_uid로 결제 존재 여부 확인 (중복 결제 방지용)
     boolean existsByImpUid(String impUid);
+
+    boolean existsByMerchantUid(String merchantUid);
 
     // imp_uid로 결제 조회
     Optional<Payment> findByImpUid(String impUid);
@@ -17,6 +20,7 @@ public interface PaymentRepository extends JpaRepository<Payment, Long> {
     // merchant_uid로 결제 조회
     Optional<Payment> findByMerchantUid(String merchantUid);
 
-    // 주문 ID로 결제 조회
-    Optional<Payment> findByOrderId(Long orderId);
+
+    Optional<Payment> findByOrder_Id(Long orderId);
+
 }

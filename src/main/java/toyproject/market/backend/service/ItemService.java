@@ -188,14 +188,30 @@ public class ItemService {
 
 
     /**
-     *  카테고리별 상품 조회
+     *  카테고리별 상품 조회 (대분류 상품 리스트 포함 조회 가능)
      */
+    public List<ItemResponseDto> findItemsByCategory(Long categoryId) {
+        // 카테고리 존재 확인
+        if (!categoryRepository.existsById(categoryId)) {
+            throw new IllegalArgumentException("카테고리를 찾을 수 없습니다.");
+        }
+
+        // 현재 카테고리 + 하위 카테고리 ID 조회
+        List<Long> categoryIds = categoryRepository.findCategoryIdsIncludingChildren(categoryId);
+
+        // ItemCategory 중간 테이블을 거쳐 상품 조회
+        return itemRepository.findByCategoryIds(categoryIds).stream()
+                .map(ItemResponseDto::new)
+                .collect(Collectors.toList());
+    }
+
+/*    카테고리별 상품 조회 (before)
     public List<ItemResponseDto> findItemsByCategory(Long categoryId) {
         List<ItemCategory> links = itemCategoryRepository.findByCategory_Id(categoryId);
         return links.stream()
                 .map(ic -> new ItemResponseDto(ic.getItem()))
                 .collect(Collectors.toList());
-    }
+    }*/
 
 
     /**
